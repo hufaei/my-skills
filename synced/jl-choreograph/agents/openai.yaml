@@ -1,0 +1,6 @@
+interface:
+  display_name: "JL Choreograph"
+  short_description: "协调多个元素的动画顺序、重叠、节奏和中断行为"
+  default_prompt: "使用 $jl-choreograph 为这个多元素交互设计并实现动画编排：<需求>"
+policy:
+  allow_implicit_invocation: false
