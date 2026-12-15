@@ -56,11 +56,11 @@ DSH 判定"这是一个插件包"只看 `package.json` 里有没有 `dsh.bundle`
 
 - `plugin_manager` 的 `list_bundles` 应出现 `dsh-my-skills`，`list_plugins`
   中出现 `my-skills` 行且 `enabled` 为真。
-- 会话技能目录里应出现 45 个 `jl-*` 技能（9 个 `skills/`、36 个 `synced/`）。
+- 会话技能目录里应出现 47 个 `jl-*` 技能（9 个 `skills/`、38 个 `synced/`）。
 - 插件面板里该行的标题是 `我的技能库` / `My Skills`，图标为本仓库 `icon.svg`。
 
 `jl-archify` 随包提供渲染脚本，按 Harness 的前置字段规则允许模型和用户调用。
-运行渲染脚本需要 Node.js 18 或更高版本。
+运行渲染脚本需要 Node.js 18 或更高版本。3.3.2 增加 Story/视频和源码分析；加载后复杂解释默认可主动生成单页，模式说明见 [README](../README.md#交互图与单页说明)。
 
 ## 更新
 

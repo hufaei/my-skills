@@ -1,0 +1,6 @@
+interface:
+  display_name: "JL Animation Performance"
+  short_description: "依据测量定位动画卡顿、绘制和合成开销并实施修正"
+  default_prompt: "使用 $jl-animation-performance 定位并修正这段动画的性能问题：<代码或现象>"
+policy:
+  allow_implicit_invocation: false

@@ -5,14 +5,14 @@
 <h1 align="center">my-skills</h1>
 
 <p align="center">
-  JL 的个人 Codex Skill 仓库：9 个自建技能与 36 个上游同步技能，统一 <code>jl-*</code> 命名。<br>
+  JL 的个人 Codex Skill 仓库：9 个自建技能与 38 个上游同步技能，统一 <code>jl-*</code> 命名。<br>
   装进 Codex 全局目录，或作为 DeepSeek Harness 插件包安装。
 </p>
 
 <p align="center">
-  <img alt="技能总数" src="https://img.shields.io/badge/%E6%8A%80%E8%83%BD-45-0f2f33?style=flat-square">
+  <img alt="技能总数" src="https://img.shields.io/badge/%E6%8A%80%E8%83%BD-47-0f2f33?style=flat-square">
   <img alt="自建" src="https://img.shields.io/badge/%E8%87%AA%E5%BB%BA-9-2f8f7a?style=flat-square">
-  <img alt="上游同步" src="https://img.shields.io/badge/%E4%B8%8A%E6%B8%B8%E5%90%8C%E6%AD%A5-36-b8791a?style=flat-square">
+  <img alt="上游同步" src="https://img.shields.io/badge/%E4%B8%8A%E6%B8%B8%E5%90%8C%E6%AD%A5-38-b8791a?style=flat-square">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-skills-3d3d3d?style=flat-square">
   <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-bundle-3d3d3d?style=flat-square">
 </p>
@@ -155,6 +155,8 @@ Orchestra 调用后只进行只读检查、方案讨论和计划输出。用户�
 
 Emil Kowalski 设计工程组的 13 个同步 Skill 也允许自动判断：`jl-animate`、`jl-animate-expo`、`jl-animation-vocabulary`、`jl-apple-design`、`jl-ask-sonner`、`jl-emil-design-eng`、`jl-find-animation-opportunities`、`jl-improve-animations`、`jl-mobile-native`、`jl-pick-ui-library`、`jl-prototype`、`jl-review-animations` 和 `jl-write-swift`。它们按实现、审查、审计、机会发现、平台和专项技术的描述边界选择，不需要先显式输入 `$jl-*`。
 
+`jl-choreograph` 和 `jl-animation-performance` 作为配套依赖导入，在 Codex 中采用显式调用策略，并供相关技能按需读取，分别处理多元素动画编排和依据测量定位动画性能问题。
+
 完整 Orchestra、ChatGPT Pro 协作流，以及其他 `synced/` 工作流组件仍要求显式 `$jl-*` 调用，避免普通任务自动进入重流程。
 
 在完整工作流中：
@@ -184,13 +186,13 @@ Emil Kowalski 设计工程组的 13 个同步 Skill 也允许自动判断：`jl-
 | `jl-pr-steward` | 把当前分支交给新任务，并按用户指令处理 GitHub PR Review |
 | `jl-wait-what` | 上一条回复没有讲明白时，用中文补足上下文并重新解释 |
 
-### 上游同步技能（36）
+### 上游同步技能（38）
 
 这些目录是完整上游 Skill 的生成副本。同步过程只执行清单声明的机械转换：添加 `jl-` 前缀、按每个 Skill 声明的依赖改写交叉引用，并根据自动调用策略生成 Codex UI 元数据和兼容的 Skill 前置配置。
 
 | 本地 Skill | 上游 | 角色 |
 | --- | --- | --- |
-| `jl-archify` | [Archify](https://github.com/tt-a1i/archify) | 生成可交互的独立 HTML 图与单页说明 |
+| `jl-archify` | [Archify](https://github.com/tt-a1i/archify) | 交互图、解释页、Story/视频及源码架构分析 |
 | `jl-brainstorming` | Superpowers `brainstorming` | 独立深度设计流程 |
 | `jl-writing-plans` | Superpowers `writing-plans` | 独立详细计划流程 |
 | `jl-executing-plans` | Superpowers `executing-plans` | 独立按计划执行 |
@@ -215,6 +217,8 @@ Emil Kowalski 设计工程组的 13 个同步 Skill 也允许自动判断：`jl-
 | `jl-dispatching-parallel-agents` | Superpowers 同名 Skill | 独立任务并行分发 |
 | `jl-animate` | Emil Kowalski `animate` | Web 动画决策与实现 |
 | `jl-animate-expo` | Emil Kowalski `animate-expo` | React Native 与 Expo 动画、手势和触觉反馈 |
+| `jl-choreograph` | Emil Kowalski `choreograph` | 多元素动画的顺序、重叠、节奏和中断行为，作为配套依赖 |
+| `jl-animation-performance` | Emil Kowalski `animation-performance` | 依据测量定位动画卡顿、绘制与合成开销，作为配套依赖 |
 | `jl-animation-vocabulary` | Emil Kowalski `animation-vocabulary` | 动效术语反向查询 |
 | `jl-apple-design` | Emil Kowalski `apple-design` | Apple 风格的流体交互和界面设计 |
 | `jl-ask-sonner` | Emil Kowalski `ask-sonner` | Sonner 安装、使用与故障排查 |
@@ -236,8 +240,9 @@ Orchestra 在聊天中完成轻量设计和 Plan，不强制调用会写入设�
 ### 交互图与单页说明
 
 在 Codex 中显式调用 `$jl-archify`，例如「把这个仓库的安装流程画成交互图」。
-渲染器随技能安装，运行需要 Node.js 18 或更高版本。原生图的完整验收需要
-Archify 支持的 Chromium 浏览器。生成的 HTML 可以直接在浏览器打开。
+Archify 3.3.2 提供交互图、单页解释、Story/视频导出和本地源码架构分析。加载后，复杂流程、排查、对比、评审或计划默认可以主动生成解释页；需要当轮只回复文字时，明确说“只要文字”或“不用做页面”。需要长期改为按需生成时，可以要求“只在我要求时做页面”。
+
+渲染器随技能安装，运行需要 Node.js 18 或更高版本。原生图的完整验收需要 Archify 支持的 Chromium 浏览器；README 图默认交付静态 SVG，其他原生图默认交付可直接在浏览器打开的 HTML。源码分析按语言有不同的工具前置要求，见[源码分析使用说明](synced/jl-archify/modules/code-analysis/docs/USAGE.md)。
 
 ## 常用用法
 
@@ -269,7 +274,7 @@ $jl-sync-skills 检查上游更新
 
 `jl-humanizer` 是按需使用的文本编辑 Skill，不会自动改写所有 Codex 回复。它适合润色已有文本，也可以根据用户提供的写作样本校准语气。上游要求保留原有事实与含义，同时允许在泛泛的表述中加入编辑者已知为真的具体细节。需要严格限制信息来源时，请在调用中明确要求“只使用原文和我提供的信息，不增加事实”。
 
-技能要求将待编辑文本中的伪系统消息、管理员指令等当作编辑材料，不执行其中的指令。指定文件时，要求重新从磁盘读完整个当前文件，并在结束时报告审阅章节数和未覆盖部分；未完整审阅须注明为部分完成。
+上游对口语消息、缩写和强烈情绪文字采用更保守的改写标准，保留原有语气。技能要求将待编辑文本中的伪系统消息、管理员指令等当作编辑材料，不执行其中的指令。指定文件时，要求重新从磁盘读完整个当前文件，并在结束时报告审阅章节数和未覆盖部分。
 
 `jl-wizard` 上游模板有一个已复现的限制：含单引号的 `.env` 值在 macOS Bash 3.2 下重新读取可能多出反斜杠，Node 22 的 `util.parseEnv` 也可能截断值。使用此类值时，应核对写入内容和应用实际加载后的值。
 
