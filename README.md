@@ -247,7 +247,9 @@ $jl-impeccable critique 评审注册流程，按影响排序，只给建议
 $jl-impeccable polish 调整设置页的间距和文字层级，保留现有配色
 ```
 
-首次使用时，启动脚本会在缺少可用引擎时从 GitHub 下载对应平台的引擎，核对 SHA-256 后缓存。安装 Skill 本身不会启用自动检查钩子，也不会向全局配置注册子代理。引擎提示中的 `/impeccable` 在 Codex 中对应 `$jl-impeccable`。更新这份副本请使用 `$jl-sync-skills`。
+引擎提示中的 `$impeccable` 和 `/impeccable` 在 Codex 中都对应 `$jl-impeccable`。上游的 `pin` 无法识别单独安装的 JL 全局副本，直接用上面的子命令即可。更新这份副本请使用 `$jl-sync-skills`。
+
+首次运行时，如果缺少可用引擎，启动脚本会从 GitHub 下载对应平台的引擎，核对 SHA-256 后缓存。安装 Skill 本身不会启用自动检查钩子，也不会向全局配置注册子代理。
 
 `init` 在当前项目中写入 `PRODUCT.md`，`document` 生成 `DESIGN.md`。部分命令会在 `.impeccable/` 下保存项目配置和运行记录。新设计可能联网获取视觉方向，详见[上游的数据使用说明](https://github.com/pbakaus/impeccable#good-to-know)。
 

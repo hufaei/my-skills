@@ -962,7 +962,7 @@
       "source_path": ".agents/skills/impeccable",
       "destination": "synced/jl-impeccable",
       "commit": "297cd347ceace27f7c4d5ee9088ac9843c0b3126",
-      "content_sha256": "ecc06e9124532154350373f1292eaf518816e608888852f855b3f531551a3e03",
+      "content_sha256": "9c6e35011b61c4e2309170ec3119464da48d3e40bbf20799ec65d506e0ce01cd",
       "license": "Apache-2.0",
       "display_name": "JL Impeccable",
       "short_description": "规划、评审和打磨 Web 与原生界面，检查可用性、排版与动效",
@@ -976,16 +976,16 @@
           "$jl-impeccable"
         ],
         [
-          ", and `.agents/skills/impeccable/scripts` is the fallback only when the runtime reports no base directory.",
-          ". Resolve `<skill-base-dir>` to the absolute directory containing this SKILL.md before executing commands. Pass that directory to delegated agents. In engine output, read `/impeccable` command suggestions as `$jl-impeccable`. This copy is managed by `$jl-sync-skills`."
+          " (on Windows without `sh`, call `.agents/skills/impeccable/scripts/impeccable.cmd`). That base directory resolves every `.agents/skills/impeccable/scripts/impeccable <verb>` command in this skill and its references, and `.agents/skills/impeccable/scripts` is the fallback only when the runtime reports no base directory.",
+          ". Resolve `<skill-base-dir>` to the absolute directory containing this SKILL.md and pass it to delegated agents. In PowerShell run `& '<skill-base-dir>/scripts/impeccable.cmd' context` (double any single quote inside the path). In cmd.exe run `\"<skill-base-dir>/scripts/impeccable.cmd\" context`. For all verbs, including `impeccable` shorthand and paths printed by the engine, use the same quoted launcher for your shell and keep the arguments."
         ],
         [
           "<skill-base-dir>/scripts/impeccable context",
           "\"<skill-base-dir>/scripts/impeccable\" context"
         ],
         [
-          ".agents/skills/impeccable/scripts/impeccable.cmd",
-          "\"<skill-base-dir>/scripts/impeccable.cmd\""
+          "## Setup\n\n1. Run",
+          "## Setup\n\nJL packaging note: In Codex, map both `$impeccable` and `/impeccable` suggestions from the engine to `$jl-impeccable`. Use `$jl-sync-skills` to update the managed copy.\n\n1. Run"
         ],
         [
           ".agents/skills/impeccable/scripts/impeccable",
@@ -998,6 +998,10 @@
         [
           "`npx impeccable update` or the plugin manager",
           "`$jl-sync-skills` or the plugin manager"
+        ],
+        [
+          "creates or removes a standalone shortcut (relay stderr on error).",
+          "creates or removes a standalone shortcut (relay stderr on error). The upstream shortcut utility does not discover the global `jl-impeccable` directory. Check its output for a recognized project installation and actual shortcut changes before reporting success."
         ]
       ]
     }
