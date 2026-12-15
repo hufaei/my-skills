@@ -179,6 +179,7 @@ def transform_text(text: str, entry: dict[str, Any], source_names: list[str]) ->
 
 def transform_tree(root: Path, entry: dict[str, Any], source_names: list[str]) -> None:
     skill_file = root / "SKILL.md"
+    notice = entry.get("modification_notice")
     for path in sorted(item for item in root.rglob("*") if item.is_file()):
         data = path.read_bytes()
         if b"\x00" in data:
@@ -191,11 +192,22 @@ def transform_tree(root: Path, entry: dict[str, Any], source_names: list[str]) -
         local_entry["is_skill_file"] = path == skill_file
         transformed = transform_text(text, local_entry, source_names)
         if transformed != text:
+            if notice:
+                if path.suffix == ".md":
+                    # Keep SKILL.md frontmatter and reference headings first.
+                    transformed += f"\n<!-- {notice} -->\n"
+                elif path.suffix == ".toml":
+                    transformed = f"# {notice}\n" + transformed
+                else:
+                    raise RuntimeError(f"No modification notice format for {path}")
             path.write_text(transformed, encoding="utf-8")
 
     agents = root / "agents"
     agents.mkdir(exist_ok=True)
-    (agents / "openai.yaml").write_text(render_openai_yaml(entry), encoding="utf-8")
+    metadata = render_openai_yaml(entry)
+    if notice and (agents / "openai.yaml").is_file():
+        metadata = f"# {notice}\n" + metadata
+    (agents / "openai.yaml").write_text(metadata, encoding="utf-8")
 
 
 def replace_directory(staged: Path, destination: Path) -> None:

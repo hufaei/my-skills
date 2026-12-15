@@ -1,0 +1,3 @@
+# Match the upstream launchers on every checkout.
+synced/jl-impeccable/scripts/impeccable text eol=lf
+synced/jl-impeccable/scripts/impeccable.cmd text eol=crlf
