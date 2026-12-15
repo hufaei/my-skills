@@ -5,14 +5,14 @@
 <h1 align="center">my-skills</h1>
 
 <p align="center">
-  JL 的个人 Codex Skill 仓库：9 个自建技能与 38 个上游同步技能，统一 <code>jl-*</code> 命名。<br>
+  JL 的个人 Codex Skill 仓库：9 个自建技能与 39 个上游同步技能，统一 <code>jl-*</code> 命名。<br>
   装进 Codex 全局目录，或作为 DeepSeek Harness 插件包安装。
 </p>
 
 <p align="center">
-  <img alt="技能总数" src="https://img.shields.io/badge/%E6%8A%80%E8%83%BD-47-0f2f33?style=flat-square">
+  <img alt="技能总数" src="https://img.shields.io/badge/%E6%8A%80%E8%83%BD-48-0f2f33?style=flat-square">
   <img alt="自建" src="https://img.shields.io/badge/%E8%87%AA%E5%BB%BA-9-2f8f7a?style=flat-square">
-  <img alt="上游同步" src="https://img.shields.io/badge/%E4%B8%8A%E6%B8%B8%E5%90%8C%E6%AD%A5-38-b8791a?style=flat-square">
+  <img alt="上游同步" src="https://img.shields.io/badge/%E4%B8%8A%E6%B8%B8%E5%90%8C%E6%AD%A5-39-b8791a?style=flat-square">
   <img alt="Codex" src="https://img.shields.io/badge/Codex-skills-3d3d3d?style=flat-square">
   <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-bundle-3d3d3d?style=flat-square">
 </p>
@@ -186,13 +186,14 @@ Emil Kowalski 设计工程组的 13 个同步 Skill 也允许自动判断：`jl-
 | `jl-pr-steward` | 把当前分支交给新任务，并按用户指令处理 GitHub PR Review |
 | `jl-wait-what` | 上一条回复没有讲明白时，用中文补足上下文并重新解释 |
 
-### 上游同步技能（38）
+### 上游同步技能（39）
 
 这些目录是完整上游 Skill 的生成副本。同步过程只执行清单声明的机械转换：添加 `jl-` 前缀、按每个 Skill 声明的依赖改写交叉引用，并根据自动调用策略生成 Codex UI 元数据和兼容的 Skill 前置配置。
 
 | 本地 Skill | 上游 | 角色 |
 | --- | --- | --- |
 | `jl-archify` | [Archify](https://github.com/tt-a1i/archify) | 交互图、解释页、Story/视频及源码架构分析 |
+| `jl-impeccable` | [Impeccable](https://github.com/pbakaus/impeccable) | Web、iOS 和 Android 界面设计、评审与打磨 |
 | `jl-brainstorming` | Superpowers `brainstorming` | 独立深度设计流程 |
 | `jl-writing-plans` | Superpowers `writing-plans` | 独立详细计划流程 |
 | `jl-executing-plans` | Superpowers `executing-plans` | 独立按计划执行 |
@@ -236,6 +237,21 @@ Emil Kowalski 设计工程组的 13 个同步 Skill 也允许自动判断：`jl-
 Orchestra 在聊天中完成轻量设计和 Plan，不强制调用会写入设计/计划文件并设置额外确认门禁的完整 Superpowers 流程。需要深度设计或可持久化详细计划时，仍可单独调用 `jl-brainstorming`、`jl-writing-plans` 等同步 Skill。
 
 当前上游 `jl-brainstorming` 会先讨论方案；小改动也写短设计文档，批准后交给 `jl-writing-plans`。后者以接口、准确取值和测试断言表达实施要求，普通函数体留给实施者编写；计划仍需审阅后再执行。这两项适合明确选择设计与计划流程时使用。
+
+### Impeccable 界面设计
+
+在 Codex 中显式调用 `$jl-impeccable` 查看菜单。一个入口包含 [24 个子命令](synced/jl-impeccable/SKILL.md#commands)，包括兼容旧用法的 `craft`。可以直接指定要评审或打磨的界面。
+
+```text
+$jl-impeccable critique 评审注册流程，按影响排序，只给建议
+$jl-impeccable polish 调整设置页的间距和文字层级，保留现有配色
+```
+
+引擎提示中的 `$impeccable` 和 `/impeccable` 在 Codex 中都对应 `$jl-impeccable`。上游的 `pin` 无法识别单独安装的 JL 全局副本，直接用上面的子命令即可。更新这份副本请使用 `$jl-sync-skills`。
+
+首次运行时，如果缺少可用引擎，启动脚本会从 GitHub 下载对应平台的引擎，核对 SHA-256 后缓存。安装 Skill 本身不会启用自动检查钩子，也不会向全局配置注册子代理。
+
+`init` 在当前项目中写入 `PRODUCT.md`，`document` 生成 `DESIGN.md`。部分命令会在 `.impeccable/` 下保存项目配置和运行记录。新设计可能联网获取视觉方向，详见[上游的数据使用说明](https://github.com/pbakaus/impeccable#good-to-know)。
 
 ### 交互图与单页说明
 
@@ -338,6 +354,7 @@ python3 scripts/sync_skills.py apply jl-brainstorming
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd)
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 - [tt-a1i/archify](https://github.com/tt-a1i/archify)
+- [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
 
 许可证和归属说明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 

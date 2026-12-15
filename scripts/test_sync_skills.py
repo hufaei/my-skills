@@ -43,6 +43,26 @@ def read_openai_yaml(path):
 
 
 class FrontmatterTests(unittest.TestCase):
+    def test_modification_notice_preserves_frontmatter_and_untouched_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "agents").mkdir()
+            (root / "agents/openai.yaml").write_text("interface: {}\n")
+            (root / "SKILL.md").write_text("---\nname: ponytail\n---\nBody\n")
+            (root / "agents/helper.toml").write_text('prompt = "$ponytail"\n')
+            (root / "guide.md").write_text("Plain text\n")
+            (root / "launcher.cmd").write_bytes(b"@echo off\r\n")
+            entry = skill_entry(modification_notice="Modified by JL.")
+            sync.transform_tree(root, entry, ["ponytail"])
+            self.assertEqual((root / "SKILL.md").read_text(),
+                             "---\nname: jl-ponytail\n---\nBody\n\n<!-- Modified by JL. -->\n")
+            self.assertEqual((root / "agents/helper.toml").read_text(),
+                             '# Modified by JL.\nprompt = "$jl-ponytail"\n')
+            self.assertEqual((root / "agents/openai.yaml").read_text(),
+                             "# Modified by JL.\n" + sync.render_openai_yaml(entry))
+            self.assertEqual((root / "guide.md").read_text(), "Plain text\n")
+            self.assertEqual((root / "launcher.cmd").read_bytes(), b"@echo off\r\n")
+
     def test_configured_brainstorming_handoff_uses_registered_jl_name(self):
         manifest = sync.load_manifest()
         entries = sync.synced_entries(manifest)

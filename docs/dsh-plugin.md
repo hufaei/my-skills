@@ -56,11 +56,13 @@ DSH 判定"这是一个插件包"只看 `package.json` 里有没有 `dsh.bundle`
 
 - `plugin_manager` 的 `list_bundles` 应出现 `dsh-my-skills`，`list_plugins`
   中出现 `my-skills` 行且 `enabled` 为真。
-- 会话技能目录里应出现 47 个 `jl-*` 技能（9 个 `skills/`、38 个 `synced/`）。
+- 会话技能目录里应出现 48 个 `jl-*` 技能（9 个 `skills/`、39 个 `synced/`）。
 - 插件面板里该行的标题是 `我的技能库` / `My Skills`，图标为本仓库 `icon.svg`。
 
 `jl-archify` 随包提供渲染脚本，按 Harness 的前置字段规则允许模型和用户调用。
 运行渲染脚本需要 Node.js 18 或更高版本。3.3.2 增加 Story/视频和源码分析；加载后复杂解释默认可主动生成单页，模式说明见 [README](../README.md#交互图与单页说明)。
+
+`jl-impeccable` 以一个技能注册，子命令共用技能目录下的启动脚本和参考文件。Harness 根据 `SKILL.md` 允许模型和用户调用。Codex 的显式调用设置仅适用于 Codex。首次运行的引擎下载和项目文件说明见 [README](../README.md#impeccable-界面设计)。
 
 ## 更新
 
