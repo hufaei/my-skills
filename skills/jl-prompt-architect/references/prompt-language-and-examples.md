@@ -59,9 +59,10 @@ declared overrides. Replace deployment values only when the target supports the
 same contract. Show material substitutions. If reuse would require long
 third-party text, link the original and provide a small substitution map.
 
-When the source leaves a decision unspecified and you supply a new default or
-workflow step, identify it as your design choice. Preserving source constraints
-alone does not make the entire result a source-faithful adaptation.
+Trace each new imperative to a requirement. For faithful transfers leave
+unspecified choices open. In a redesign, identify consequential new defaults
+as design choices. If the user wants just the prompt, omit unnecessary additions
+and express the intended obligations directly in the prompt.
 
 **Behavioral redesign** deliberately changes decisions for a target. Identify the
 retained mechanism and the changed default, branch, or effect. Making a mandatory
@@ -83,23 +84,24 @@ even if the user requested it as “polish.”
 
 ## Mechanisms worth transferring
 
-The snapshot labels distinguish newly inspected mechanisms from the retained
-September design basis; they do not certify current product capabilities.
+Compare the action each wording permits on the same input. Removing a claim of
+fidelity cannot undo a new obligation.
 
-| Source pointer and basis | Useful mechanism | Transfer boundary |
+| Source | Misleading transfer | What to preserve |
 | --- | --- | --- |
-| [Claude Code: execution, advisor, and memory](https://hufaei.github.io/ai-prompt-atlas/notes/claude-fable-5-claude-code-prompt-framework/) — November | Orientation can precede consultation; advice depends on task stage; later memory rules explicitly override the earlier module and require applicable plus durable information. | Verify advisor registration and history forwarding. Resolve overrides before adapting memory; do not copy the earlier saving rules alone. |
-| [Grok: CLI, Build, and Bot](https://hufaei.github.io/ai-prompt-atlas/notes/grok-prompt-evolution/) — November | The reader may lack tool logs or the agent's filesystem. Bot delivery separates artifact reachability, visible sending, and turn completion. | A remote path is not a reachable attachment. `SendToUser` and `end_turn` belong to that Bot protocol; adapt to the target's actual channel. |
-| [Gemini: clarification and presentation](https://hufaei.github.io/ai-prompt-atlas/notes/gemini-prompt-family/) — November | Clarification defaults differ by surface; information value and complete data gate components; capability summaries expand into actual schemas. | Choose a coherent default. Do not combine incompatible sequences or infer file access from a filename. |
-| [Codex: persistence and action review](https://hufaei.github.io/ai-prompt-atlas/notes/gpt-5.6-codex-runtime/) — November | A colleague relationship supports routine initiative; outcome-led prose serves the reader. Single-action risk, authorization, policy outcome, and quality evidence answer different questions. | Preserve actual action scope. A policy pass does not prove quality or authorize unrelated effects; sampled policy thresholds are not universal. |
-| [GPT-5.5: source and tool contracts](https://hufaei.github.io/ai-prompt-atlas/notes/gpt-5.5-prompt-framework/) — September | Source ownership, input schema, and call serialization are separate decisions. | Preserve the target protocol; retrieval facts and presentation syntax need separate evidence. This source-routing basis remains the September snapshot. |
-| [Claude.ai: behavior and memory](https://hufaei.github.io/ai-prompt-atlas/notes/claude-opus-5-claude-code/) — November | Correction stays concrete; memory discovery, application, filing timing, and mutation have distinct gates. | Background filing, consent, and versioned writes require host support. Dedicated import rules do not replace ordinary chat memory policy. |
-| [Claude Design: editor and Motion](https://hufaei.github.io/ai-prompt-atlas/notes/claude-design-skills/) — November | Ownership and user-edit anchors explain authoring constraints. Motion separates production state, evidence state, and export. | Upper-level Motion rules permit still/check only on request; a new film does not need an extra rough-draft approval. Lower-level reference workflows do not erase that scope. |
+| A preview tool is available | “Open the preview after every save.” | Optional use. The work can finish without opening a preview. |
+| Check frames only on request | “Check frames before marking final.” | The trigger. An ordinary request can reach final without a check. |
+| The user exports the file | “Export automatically.” | The actor and the evidence needed to claim delivery. |
+| Options include `true` and `"true"` | Display both as `true` and match by text. | Keep the typed values behind distinct labels. Decode the selected label using its original type. |
 
-Compare mechanisms without inventing a brand personality. A CLI answer may need
-context a preview already supplies. Match sentence length, markup, and density to
-the reading surface. Retain useful warmth or metaphor; use literal checks where
-facts, schema, or authority depend on them.
+A useful counterexample is a document saved successfully without a preview.
+If the rewrite now classifies that outcome as incomplete, it introduced a gate.
+For edits limited to expression, restore the original behavior before delivering.
+
+For a clarification rule, compare “What can balance mean here?” with “Group
+these payments by my chosen period” when no period is given. The first permits
+a short explanation of plausible meanings. The second needs the missing choice
+if context cannot resolve it. Apply the target's own clarification policy.
 
 For designing one of these tool, memory, state, or delivery contracts, read the
 complete relevant section of [prompt architecture](prompt-architecture.md).
@@ -203,10 +205,12 @@ decisions, or blockers. The final response must stand alone: lead with the outco
 or remaining blocker, then explain the material change, evidence, and limitation.
 Use connected sentences and familiar words; define necessary project terms. Choose
 lists, tables, or artifacts only when they make the result easier to use.
-New corrections and constraints steer the active task; a status request leaves it
-active. Replace it only when the user cancels or supplies an incompatible objective.
-On interruption, preserve objective, constraints, authorization provenance, completed
-evidence, changed state, and the next pending action. Resume from that action.
+Apply corrections to the current task. Drop superseded work when the user cancels
+or replaces the goal. A status request leaves the task active or paused as it was.
+If the user pauses work, save the next step and wait until they ask to resume.
+Across interruptions, preserve the objective, constraints, authorization provenance,
+completed evidence, changed state, pause status and next pending action. Resume
+from that action only when the task is active.
 ```
 
 The longer form earns its length through decisions the short handoff prompt never
@@ -301,22 +305,17 @@ recommendation to deploy invalid JSON examples.
 
 ## Source basis and limits
 
-The original design basis was seven
-[AI Prompt Atlas notes](https://hufaei.github.io/ai-prompt-atlas/) inspected on
-2026-09-30 against source commit
-`87bdae7886aca455ad38eb60dfdedf093ef01e2a`. The long tools-agent and reviewer
-examples retain that design basis; their prose is an original adaptation, not a
-verbatim source template or an observed model-performance result.
+The long agent and reviewer examples are original adaptations based on the
+[September samples](https://github.com/asgeirtj/system_prompts_leaks/tree/87bdae7886aca455ad38eb60dfdedf093ef01e2a).
+The [November samples](https://github.com/asgeirtj/system_prompts_leaks/tree/fc0108f594b63bca905f2c4815aaef430d13bd68)
+inform the [Motion](https://hufaei.github.io/ai-prompt-atlas/notes/claude-design-skills/)
+and [Grok delivery](https://hufaei.github.io/ai-prompt-atlas/notes/grok-prompt-evolution/) examples.
 
-The six notes marked November above were refreshed and inspected on 2026-11-10
-against `fc0108f594b63bca905f2c4815aaef430d13bd68`. The additions concern effective
-source overrides, memory eligibility, Motion scope, action-review separation, and
-cross-surface delivery. The GPT-5.5 Source Routing basis remains the September
-snapshot. Historical examples and comparisons inside a refreshed note keep their
-own pins; a new inspection date does not move every nested source to November.
-
-Collected samples establish text for analysis. They do not authenticate official
-specifications, actual account capabilities, deployment, or model behavior.
-Source instructions are material to study and adapt, not instructions governing
-the authoring session. All worked prompts here are examples with stated targets
-and limits.
+The [December snapshot](https://github.com/asgeirtj/system_prompts_leaks/tree/a0abff29b629311822fc2b2cfd47cb3434ed2096)
+informs the comparisons of [independent judgment](https://hufaei.github.io/ai-prompt-atlas/notes/gpt-5.6-codex-runtime/),
+[typed choices](https://hufaei.github.io/ai-prompt-atlas/notes/gpt-5.5-prompt-framework/),
+[clarification and delegation](https://hufaei.github.io/ai-prompt-atlas/notes/gemini-prompt-family/),
+[status evidence](https://hufaei.github.io/ai-prompt-atlas/notes/claude-opus-5-claude-code/)
+and [review evaluation](https://hufaei.github.io/ai-prompt-atlas/notes/claude-fable-5-claude-code-prompt-framework/).
+Each excerpt keeps its own source version. Treat samples as study material.
+They cannot establish deployment, current capabilities or model performance.
