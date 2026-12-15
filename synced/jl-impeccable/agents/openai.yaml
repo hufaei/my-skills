@@ -4,4 +4,4 @@ interface:
   short_description: "规划、评审和打磨 Web 与原生界面，检查可用性、排版与动效"
   default_prompt: "使用 $jl-impeccable critique 评审这个界面，按影响排序并给出修改建议。"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
