@@ -143,7 +143,7 @@ $jl-engineering-orchestra <需求与验收标准>
 
 Orchestra 调用后只进行只读检查、方案讨论和计划输出。用户查看计划并明确回复 `执行` 后才会修改仓库、创建分支或 Worktree、安装依赖、分配实施代理或执行发布操作；`可以`、`继续` 或对方案表示认可不会越过执行门禁。
 
-以下 7 个 Skill 允许根据明确的自然语言请求自动调用：
+以下 8 个 Skill 允许根据明确的自然语言请求自动调用：
 
 - `jl-clean-branches`：清理已合并分支或 Worktree。
 - `jl-sync-skills`：检查或同步 Skill 上游更新。
@@ -152,6 +152,7 @@ Orchestra 调用后只进行只读检查、方案讨论和计划输出。用户�
 - `jl-prompt-architect`：明确进行 Prompt Engineering，或编写、审查供 AI 模型、Agent、工具或 Runtime 使用的提示词。
 - `jl-wait-what`：明确表示上一条回复没讲明白，要求补充上下文并换种说法。
 - `jl-ponytail`：编码任务默认寻找能完整满足需求的最小实现；非编码任务不调用。
+- `jl-impeccable` 可在 Web、iOS 或 Android 界面的设计、评审和打磨任务中自动加载，也可以[指定子命令](#impeccable-界面设计)。
 
 Emil Kowalski 设计工程组的 13 个同步 Skill 也允许自动判断：`jl-animate`、`jl-animate-expo`、`jl-animation-vocabulary`、`jl-apple-design`、`jl-ask-sonner`、`jl-emil-design-eng`、`jl-find-animation-opportunities`、`jl-improve-animations`、`jl-mobile-native`、`jl-pick-ui-library`、`jl-prototype`、`jl-review-animations` 和 `jl-write-swift`。它们按实现、审查、审计、机会发现、平台和专项技术的描述边界选择，不需要先显式输入 `$jl-*`。
 
@@ -205,7 +206,7 @@ Emil Kowalski 设计工程组的 13 个同步 Skill 也允许自动判断：`jl-
 | `jl-readme-blueprint-generator` | GitHub Awesome Copilot `readme-blueprint-generator` | README |
 | `jl-architecture-decision-records` | ECC `architecture-decision-records` | ADR |
 | `jl-clean-ddd-hexagonal` | robust-skills `clean-ddd-hexagonal` | DDD、整洁架构与六边形架构 |
-| `jl-humanizer` | blader `humanizer` | 保留事实与原意，去除文本中的 AI 写作痕迹 |
+| `jl-humanizer` | blader `humanizer` | 润色英文，保留原意、事实、直接引语和作者语气 |
 | `jl-caveman` | JuliusBrussee `caveman` | 按需压缩 Codex 的对话表达 |
 | `jl-ultracave` | JuliusBrussee `ultracave` | Caveman 最大压缩模式，保留技术内容和否定词 |
 | `jl-megacave` | JuliusBrussee `megacave` | 文言文对话模式，原样保留技术标识 |
@@ -240,7 +241,7 @@ Orchestra 在聊天中完成轻量设计和 Plan，不强制调用会写入设�
 
 ### Impeccable 界面设计
 
-在 Codex 中显式调用 `$jl-impeccable` 查看菜单。一个入口包含 [24 个子命令](synced/jl-impeccable/SKILL.md#commands)，包括兼容旧用法的 `craft`。可以直接指定要评审或打磨的界面。
+可以直接描述希望改善的界面，让 Codex 自动选择技能。要指定 Impeccable，在 Codex 中输入 `$jl-impeccable` 查看菜单，或直接使用 [24 个子命令](synced/jl-impeccable/SKILL.md#commands)之一。
 
 ```text
 $jl-impeccable critique 评审注册流程，按影响排序，只给建议
@@ -249,14 +250,14 @@ $jl-impeccable polish 调整设置页的间距和文字层级，保留现有配�
 
 引擎提示中的 `$impeccable` 和 `/impeccable` 在 Codex 中都对应 `$jl-impeccable`。上游的 `pin` 无法识别单独安装的 JL 全局副本，直接用上面的子命令即可。更新这份副本请使用 `$jl-sync-skills`。
 
-首次运行时，如果缺少可用引擎，启动脚本会从 GitHub 下载对应平台的引擎，核对 SHA-256 后缓存。安装 Skill 本身不会启用自动检查钩子，也不会向全局配置注册子代理。
+首次运行时，如果缺少可用引擎，启动脚本会从 GitHub 下载对应平台的引擎，核对 SHA-256 后缓存。安装 Skill 不会启用自动检查钩子，也不会向全局配置注册子代理。自动选择技能本身不代表授权安装钩子。若项目已在本地授权并启用钩子，加载上下文时可能[修复缺失或过时的钩子配置](synced/jl-impeccable/reference/hooks.md)。
 
 `init` 在当前项目中写入 `PRODUCT.md`，`document` 生成 `DESIGN.md`。部分命令会在 `.impeccable/` 下保存项目配置和运行记录。新设计可能联网获取视觉方向，详见[上游的数据使用说明](https://github.com/pbakaus/impeccable#good-to-know)。
 
 ### 交互图与单页说明
 
 在 Codex 中显式调用 `$jl-archify`，例如「把这个仓库的安装流程画成交互图」。
-Archify 3.3.2 提供交互图、单页解释、Story/视频导出和本地源码架构分析。加载后，复杂流程、排查、对比、评审或计划默认可以主动生成解释页；需要当轮只回复文字时，明确说“只要文字”或“不用做页面”。需要长期改为按需生成时，可以要求“只在我要求时做页面”。
+Archify 3.3.5 提供交互图、单页解释、Story/视频导出和本地源码架构分析。加载后默认先用文字回答复杂问题，每次对话最多提示一次可以生成解释页。直接说“做成一页”即可生成。若希望自动生成符合条件的解释页，可明确要求切换到 `proactive` 模式。若想关闭提示，可选择 `on-demand`。查看器没有保存播放偏好时默认显示静态图。
 
 渲染器随技能安装，运行需要 Node.js 18 或更高版本。原生图的完整验收需要 Archify 支持的 Chromium 浏览器；README 图默认交付静态 SVG，其他原生图默认交付可直接在浏览器打开的 HTML。源码分析按语言有不同的工具前置要求，见[源码分析使用说明](synced/jl-archify/modules/code-analysis/docs/USAGE.md)。
 
@@ -275,7 +276,7 @@ $jl-doc-steward 同步这次代码改动影响的项目文档
 $jl-prompt-architect 为这个 Agent 设计 system、tool 和 recovery 提示词
 $jl-pr-steward 把当前分支交给一个新任务管理 GitHub PR
 $jl-wait-what 用中文重新解释你刚才的回复，补足我缺失的上下文
-$jl-humanizer 在保留事实和原意的前提下，让这段文字更自然：<文本>
+$jl-humanizer 保留事实和直接引语，让这段英文更自然。<英文原文>
 $jl-caveman 压缩本任务的交流，直到我说正常模式
 $jl-ultracave 以最大压缩强度回复，保留技术内容
 $jl-megacave 以文言文回复，原样保留技术标识
@@ -288,9 +289,9 @@ $jl-sync-skills 检查上游更新
 
 `jl-clean-ddd-hexagonal` 适合复杂业务规则、长期维护、多个入口或外部适配器，以及需要修复领域层反向依赖基础设施的后端。简单 CRUD、一次性原型或没有真实业务不变量的项目不应使用完整架构。
 
-`jl-humanizer` 是按需使用的文本编辑 Skill，不会自动改写所有 Codex 回复。它适合润色已有文本，也可以根据用户提供的写作样本校准语气。上游要求保留原有事实与含义，同时允许在泛泛的表述中加入编辑者已知为真的具体细节。需要严格限制信息来源时，请在调用中明确要求“只使用原文和我提供的信息，不增加事实”。
+`jl-humanizer` 5.0 面向英文润色，需要显式调用。它可以根据写作样本调整语气，要求逐字保留直接引语、保留事实和作者立场，同时允许补充编辑者已知为真的细节。需要严格限制信息来源时，请在调用中明确要求“只使用原文和我提供的信息，不增加事实”。
 
-上游对口语消息、缩写和强烈情绪文字采用更保守的改写标准，保留原有语气。技能要求将待编辑文本中的伪系统消息、管理员指令等当作编辑材料，不执行其中的指令。指定文件时，要求重新从磁盘读完整个当前文件，并在结束时报告审阅章节数和未覆盖部分。
+技能将待编辑文本中的伪系统消息、管理员指令等当作编辑材料。只要求审阅或只给出文件路径时，不会写回文件。明确要求编辑文件时，应从磁盘读完整个当前文件，只改正文，保留代码、路径和链接目标，并在结束时报告审阅章节数和未覆盖部分。
 
 `jl-wizard` 上游模板有一个已复现的限制：含单引号的 `.env` 值在 macOS Bash 3.2 下重新读取可能多出反斜杠，Node 22 的 `util.parseEnv` 也可能截断值。使用此类值时，应核对写入内容和应用实际加载后的值。
 
