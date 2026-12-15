@@ -5,44 +5,31 @@ description: Use when the user is explicitly designing, writing, revising, debug
 
 # JL Prompt Architect
 
-## Contract
-
-Make prompts usable for their actual task and execution surface. Language directs
-attention, establishes the reader relationship, and shapes decisions; it is part
-of the interface. Spend structure where behavior can diverge. A clear short task
-can be complete without an agent identity, tools, memory, or recovery protocol.
-
-Follow the user's requested operation and delivery format. A review produces
-findings and recommendations; it does not authorize rewriting the prompt.
-
 ## Establish the task and locate the problem
 
-Start from the desired result or reported failure. Use the request and supplied
-artifacts to establish the consumer, necessary inputs, constraints, and output.
-For an existing prompt, inspect the affected passage and, when available, the
-actual assembled input and observed output. For a clear new task, draft directly;
-a failure sample is not a prerequisite.
+Start with the desired result or reported failure. Identify the reader, required
+inputs, constraints, and output. Draft a clear new task directly. For an existing
+prompt, inspect the affected passage, assembled input and observed result when
+available. Use the smallest check that distinguishes the likely causes:
 
-When debugging, distinguish these possible causes before choosing a rewrite:
+- Prompt — a missing, ambiguous, conflicting or misplaced instruction.
+- Input — missing, stale, irrelevant or truncated material.
+- Tool — wrong schema, source, effect or interpretation of the result.
+- Runtime — priority, injection, state, rendering or delivery.
 
-- **Prompt:** an ambiguous, missing, conflicting, or misplaced instruction.
-- **Input:** missing, stale, irrelevant, or truncated material.
-- **Tool:** a schema, source, authentication, effect, or result-handling mismatch.
-- **Runtime or surface:** assembly priority, context delivery, state, or visibility.
+A diagnosis can leave the prompt unchanged. A stronger instruction cannot restore
+a missing document. Infer routine defaults and ask only about consequential gaps.
+Reserve slots for genuinely variable inputs.
 
-One symptom may cross boundaries. Make the smallest check that separates plausible
-causes. Diagnosis may conclude that the prompt should stay unchanged. Do not fix
-a broken context pipeline by adding emphatic prose.
+If asked why a choice was made, explain its basis. When challenged, check the
+disputed premise against the same criteria. Keep a supported choice, correct a
+mistake, or honor a new preference within scope. A question alone requests no
+rewrite. Remove unsupported constraints you introduced yourself.
 
-Infer ordinary defaults from context; omit details that do not affect the task.
-Ask only when a real gap changes the goal, architecture, or correctness. Use input
-slots for genuinely variable, reusable business content. Do not turn every unknown
-into a placeholder or make an unnecessary questionnaire.
-
-The target runtime may differ from this Codex session. Inspect its actual contracts
-when available. A future interface may be designed as a proposed contract with
-explicit implementation prerequisites; unavailable current tools do not prevent
-that design. A tool name or slot alone cannot make a prompt deployable.
+Distinguish the target runtime from this authoring session. Design future tools
+as proposals with explicit prerequisites. Require a call only when the task,
+a real dependency or the governing rules demand it. Registration alone does
+not make a call mandatory.
 
 ## Choose the operation
 
@@ -53,13 +40,14 @@ that design. A tool name or slot alone cannot make a prompt deployable.
   and surface. Add agent or runtime structure only where it changes behavior.
 - **Adapt:** study a relevant source module in its original order. Choose faithful
   adaptation, behavioral redesign, or an independent source-inspired draft, and
-  identify the mode accurately.
+  identify the mode accurately. In faithful transfers keep optional steps
+  optional. In redesigns name the changed requirement and its purpose.
 - **Revise:** separate an expression-only edit from an intended behavior change.
   For expression-only work, preserve actor, trigger, scope, obligation strength,
   schema, exception, and observable result, as well as deployment language and
   voice. For behavioral work, name the decision or effect being changed.
 
-Review may support another operation without turning it into a full runtime audit.
+For mixed requests, identify which changes the user actually asked for.
 
 ## Do the minimum necessary work
 
@@ -90,7 +78,7 @@ incidental facts or style must not override explicit requirements. Specify
 observable checks, not disclosure of private chain-of-thought. Give freedom to
 harmless creative choices and precision to schemas, effects, and costly failures.
 
-Read additional material only for a live decision:
+Read additional material only when it changes a decision.
 
 - For source-template learning or adaptation, read the complete applicable
   sections on [source reading and adaptation modes](references/prompt-language-and-examples.md#read-the-original-as-an-executable-composition).
@@ -110,16 +98,10 @@ contradictory rule, unsupported capability, missing decisive branch, or an examp
 that changes the meaning. For an expression-only revision, compare the invariants
 above, including exceptions and schema.
 
-Select a few cases that discriminate the behavior at risk. An ordinary case and
-the affected exception may suffice for a narrow edit; a stateful external-effect
-agent may need a failure or recovery case. Do not impose every runtime scenario,
-build evaluation infrastructure, or add wording-match tests to ordinary prompt work.
-
-When a baseline exists and execution is available, compare baseline and candidate
-under the same relevant conditions. Distinguish a textual review, a designed test,
-and an observed run. Without observed runs, do not claim improved model behavior.
-Stop when the requested contract is met and the material concern is resolved;
-recheck only when new evidence, changes, or failures justify it.
+For a short task, check the normal path and any relevant exception. For material
+changes, compare observable decisions on matched inputs where execution is in
+scope. A proposed test or textual inspection cannot establish model improvement.
+Stop when the requested contract is met and material concerns are resolved.
 
 ## Deliver what was requested
 

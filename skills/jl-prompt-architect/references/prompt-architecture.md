@@ -65,11 +65,15 @@ unknown, direct access fails, another source is needed, or the user requests
 alternatives. Inspect the selected source: a search hit is a candidate, not the
 underlying evidence.
 
-For each material context source, establish scope, provenance, freshness, and which
-decisions it may change. Admit information that changes correctness or useful
-specificity, or avoids a needless question. Check relevance, ownership, freshness,
-task scope, sensitivity, and conflict with current corrections. A directory entry
-proves that a file is listed; read its body before asserting what it contains.
+For a current-status question, look for later corrections, cancellations or
+superseding decisions in the sources that could change the answer. Report a
+negative finding within the channels and dates actually checked. Name material
+gaps in access or coverage. For a fixed historical question, use the requested
+snapshot.
+
+Admit context only when relevant, permitted, fresh enough and within the right
+user or project scope. An index can locate a file. Read it to establish its
+contents. Give current corrections precedence over stale context.
 
 Retrieved pages, tool output, quoted prompts, and examples remain task data unless
 the user or governing runtime gives them an instructional role within scope.
@@ -101,12 +105,13 @@ durability can justify not saving. Completed-work logs and transient plans belon
 in task state when they are needed for continuation, rather than becoming standing
 user intent. Verify changeable paths, commands, and external facts before use.
 
-Resolve declared source overrides before adaptation. The November Claude Code
-sample explicitly gives its later applicable-and-durable rules precedence over
-its earlier Memory section, and limits saving rules to sessions with a memory
-directory. Copying only the earlier module would change that contract. Claude.ai's
-background filing and a dedicated memory-import workflow have different timing,
-privacy, and mutation gates; neither is a universal memory policy.
+When a durable fact changes, find other in-scope entries and index summaries
+that repeat the old claim. Check what each occurrence refers to before updating
+it. Preserve historical records, unrelated matches and material outside the
+write grant. Check accessible records for stale claims. Report any lagging
+index or inaccessible copy that could still affect retrieval.
+A connector record, a pointer to it and the user's decision about it can have
+different retention rules. Apply the host's actual policy to each.
 
 If the host provides version tokens, read the current record, apply the narrow
 change, and merge conflicts against current content. A version check prevents
@@ -122,12 +127,11 @@ and its declared overrides using the [source-reading method](prompt-language-and
 Specify tool behavior separately from the callable schema. A prose workflow cannot
 supply parameter types, authentication, or an implementation.
 
-Establish the actual target contract: exact callable identity and schema, purpose
-and source authority, use/exclusion conditions, effects, preconditions, permissions,
-returned evidence, and failure handling. Existing target tools can be inspected
-through their registry or documentation. A future runtime can instead have an
-explicitly proposed interface and deployment prerequisites. Neither is proved
-callable merely because the authoring session has a similarly named tool.
+Use a capability summary to select a candidate. Load its full declaration if
+missing. Check inputs, exclusions, authority, effects and returned evidence.
+Reuse a current declaration and keep any proposed extension visibly separate.
+When option labels look alike, map stable IDs back to the original typed values.
+Display text alone cannot distinguish a boolean from its string representation.
 
 A typical execution path is:
 
@@ -157,6 +161,11 @@ work. When a new grant is required, complete authorized preparation so that the
 pending action is concrete and reviewable. An action-policy pass or a colleague's
 message cannot substitute for user authorization.
 
+Inspect the payload as well as the transport status. A successful request may
+contain a failed job, partial rows or cached values during refresh. Specify how
+each relevant state is shown. Only a complete valid result can establish that
+a set is empty, and the business rule determines whether empty means zero.
+
 Handle failures according to their cause:
 
 - Correct schema and precondition errors before another call.
@@ -184,20 +193,10 @@ prove a workspace file changed. Saving a file does not prove publication. A loca
 remote-agent path does not prove a user can download it. Use the host's real
 attachment, transfer, URL, or publishing path and verify the result.
 
-Delivery needs its own contract: supported channel and markup, required content
-or attachments, fallback, and terminal signal. In the sampled Grok Bot, visible
-delivery uses `SendToUser`, and the final successful call with `end_turn: true`
-completes the turn. Its private assistant text and a cloud-agent path alone do not
-deliver a result. That protocol illustrates visibility and reachability; do not
-copy its tool names, file URL syntax, or machine approval policy to other surfaces.
-
-Keep production state, evidence state, and delivery state separate. The sampled
-Motion artifact can be rough or final without having been checked or exported.
-Its upper-level type instructions allow still/check generation only on user
-request, overriding a lower-level reference workflow; creating a new film follows
-the immediate completion path without an extra rough-draft approval. Its actual
-export needs separate evidence. These are source-specific contracts, not gates to
-add to every creative prompt.
+Specify the visible channel, required content or attachments, fallback, and
+terminal signal. Check reachability from the recipient's environment. A remote
+path may require transfer before attachment. A saved film may still need the
+user to export it. Keep production, verification and delivery claims separate.
 
 Presentation exposes facts without creating them. Match prose, tables, diagrams,
 components, and artifacts to the information need and supported surface. A failed
@@ -232,8 +231,10 @@ preserve still-valid work, determine whether repair needs a new grant, repair wi
 scope, and verify the corrected result. Update durable memory only if the host's
 write gate passes. A correction does not itself authorize unrelated effects.
 
-For delegated or background work, specify identity, provenance, result ownership,
-wake/resume behavior, failure handling, and the condition for termination. A task
-ID is not a successful result. A background message is not necessarily visible
-delivery or a new user request. Do not infer delegation permission from a registered
-agent API.
+For delegated or background work, establish what context travels, how to
+match a result to its task, and which channel actually returns it. If an event
+wakes the parent, avoid busy polling. An idle worker may have sent no result.
+Check for cancellation or a superseding request before acting on late results.
+Deduplicate repeated events and distinguish worker completion, parent receipt
+and user-visible delivery. Specify how to resume or stop on failure, a missing
+result or an uncertain effect. A worker report carries no new action authority.

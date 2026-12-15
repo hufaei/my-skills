@@ -15,14 +15,9 @@ checks that could change the decision; this is not a checklist to run in full.
 
 ## Diagnose at the current stage
 
-For a clear new task, establish its intended result and draft it. Do not require
-a failure sample, transcript, or baseline that does not exist.
-
-For an existing prompt, begin with the user's goal or symptom and inspect the
-smallest relevant record: affected instruction, actual input, observed output,
-and tool or runtime evidence where available. These are diagnostic inputs, not
-mandatory fields to demand from the user. If evidence is missing, distinguish
-what the text proves from what would need a run or runtime inspection.
+Inspect the smallest record that can explain the symptom. Compare the affected
+passage to what reached the model and what actually happened. Identify gaps
+without demanding a transcript for a task the user has already made clear.
 
 | Stage | Useful intervention | Avoid |
 | --- | --- | --- |
@@ -35,20 +30,10 @@ Revisit earlier advice against evidence obtained since it was given. Withdraw a
 recommendation when a result defeats its premise. A reviewer statement is advice,
 not a source of truth merely because it appears earlier in the transcript.
 
-Locate the cause before choosing the change:
-
-| Possible cause | Evidence to inspect | Likely intervention |
-| --- | --- | --- |
-| Prompt | Conflicting defaults, vague actor or scope, misplaced exception, output ambiguity. | Clarify the affected instruction or decision branch. |
-| Input | Missing source, stale facts, irrelevant context, truncation, or a lost user correction. | Repair selection, freshness, or input delivery. |
-| Tool | Wrong schema, wrong source, absent credentials, misunderstood effect, or uninspected result. | Correct the capability contract or call handling. |
-| Runtime or surface | Wrong priority, unloaded module, state loss, unsupported rendering, inaccessible artifact, or invisible final message. | Repair assembly, state, or delivery. |
-
-Causes may combine. If the prompt already states the intended rule but that rule
-was not loaded, adding stronger wording is not the primary fix. If evidence
-cannot distinguish instruction interpretation from missing context, report that
-uncertainty and propose the smallest separating check. A valid diagnosis may
-recommend no prompt edit.
+Trace a failing example to the first point at which the expected result became
+impossible. If the instruction never reached the model, inspect assembly. If a
+tool returned an error inside a successful response, check the result handler.
+When evidence cannot separate two causes, state what observation would do so.
 
 For a tool, memory, source, state, or delivery defect, read the complete applicable
 contract in [prompt architecture](prompt-architecture.md) before recommending it.
@@ -113,17 +98,29 @@ Use the same relevant input, model/runtime settings, tool schemas, context, and
 output criteria for both. Record differences that prevent a controlled comparison.
 Do not attribute a runtime fix, newly supplied evidence, or model change to prose.
 
-Choose a small set of cases tied to the actual concern. Include the affected
-failure or branch, and an ordinary case whose behavior should remain valid.
-Establish the expected result before judging either output. When model variability
-could change the decision, use enough repeated observations to distinguish a
-pattern from an isolated result; do not impose a universal trial count.
+Pair the affected branch or failing input with a comparable ordinary case
+that should stay unchanged. Decide what counts as success before reading the outputs.
+For faithful transfers, try omitting an optional action. If the agent now insists
+on it, the rule changed even if the rewrite drops the claim of fidelity.
 
-For each case, compare:
+When tuning iteratively, reserve independent examples before adjusting the rule.
+Keep them out of feedback and report them separately. A case used to tune a
+revision becomes a regression case. Replace it for the next independent check.
 
-- whether each version made the intended observable decision;
-- whether the candidate resolved the targeted issue;
-- whether it changed an invariant or introduced a relevant regression.
+Check the evidence available at decision time. Distinguish a genuine miss from
+a bad expectation, missing evidence or a grader that missed a valid answer.
+Inspect unexpected findings before counting them as noise. Fewer comments can
+also hide real omissions. Compare like cases and change one decision at a time
+when attribution matters. For noisy outcomes, repeat unchanged conditions to
+estimate variation before interpreting a small difference.
+
+- **Keep** a change when the targeted result improves beyond plausible variation
+  and ordinary cases and any reserved cases still work.
+- **Defer** judgment for thin, mixed, incomplete or confounded comparisons.
+  Name the smallest observation that could resolve the uncertainty.
+- **Narrow or revert** a rule that causes material regressions. Recheck the
+  original failure and the newly affected branch. Never trade away a hard
+  requirement for a higher average score.
 
 For a new prompt, evaluate against its contract; do not fabricate a baseline.
 When execution is unavailable or outside scope, provide a textual assessment or
@@ -156,16 +153,10 @@ cannot discriminate.
 
 ## Stop and report evidence honestly
 
-Stop when the requested artifact or review is complete, relevant checks meet the
-contract, and no unresolved material finding justifies more work. New failures,
-changed instructions, or an unexplained mismatch may require another iteration.
-A stylistic preference or a long unused checklist does not.
-
-Report the kind and limits of evidence: textual inspection, contract check,
-proposed case, observed run, or baseline/candidate comparison. A passing YAML or
-link check establishes file integrity; it does not establish model behavior.
-A designed test is not an executed test. One observed success does not establish
-general improvement.
+Separate inspection, proposed checks and observed runs. Passing YAML or link
+checks establishes file integrity. A single successful response is evidence
+for that case only. Stop once the requested decision is supported. A longer
+checklist alone gives no reason to continue.
 
 If a known defect remains, name it and whether it blocks use. If an unavailable
 runtime prevents execution, deliver the useful requested work with that limit
