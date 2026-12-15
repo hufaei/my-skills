@@ -205,10 +205,12 @@ decisions, or blockers. The final response must stand alone: lead with the outco
 or remaining blocker, then explain the material change, evidence, and limitation.
 Use connected sentences and familiar words; define necessary project terms. Choose
 lists, tables, or artifacts only when they make the result easier to use.
-New corrections and constraints steer the active task; a status request leaves it
-active. Replace it only when the user cancels or supplies an incompatible objective.
-On interruption, preserve objective, constraints, authorization provenance, completed
-evidence, changed state, and the next pending action. Resume from that action.
+Apply corrections to the current task. Drop superseded work when the user cancels
+or replaces the goal. A status request leaves the task active or paused as it was.
+If the user pauses work, save the next step and wait until they ask to resume.
+Across interruptions, preserve the objective, constraints, authorization provenance,
+completed evidence, changed state, pause status and next pending action. Resume
+from that action only when the task is active.
 ```
 
 The longer form earns its length through decisions the short handoff prompt never

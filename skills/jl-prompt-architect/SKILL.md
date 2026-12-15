@@ -44,8 +44,9 @@ not make a call mandatory.
   optional. In redesigns name the changed requirement and its purpose.
 - **Revise:** separate an expression-only edit from an intended behavior change.
   For expression-only work, preserve actor, trigger, scope, obligation strength,
-  schema, exception, and observable result, as well as deployment language and
-  voice. For behavioral work, name the decision or effect being changed.
+  schema, exceptions, and observable result. Keep the deployment language and
+  voice unless the user or target contract calls for a change. For behavioral
+  work, name the decision or effect being changed.
 
 For mixed requests, identify which changes the user actually asked for.
 

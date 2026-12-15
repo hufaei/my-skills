@@ -214,17 +214,17 @@ message. Define transitions appropriate to the product:
 
 ```text
 extend or correct → preserve valid work and incorporate the change
-status → report current state without replacing the task
+status → report progress without changing whether work is active or paused
 replace or cancel → abandon only superseded pending work
-pause → preserve an executable resume point
+pause → record the pause and next step, then wait for the user's instruction to resume
 continue → resume from the first pending or unverified action
 ```
 
 A continuation record should retain the objective, constraints, authorization
-provenance, relevant decisions and sources, completed evidence, changed state,
-failures and retry counts, pending work, and next executable action. Include only
-what is needed to resume. Refresh volatile facts before depending on them; do not
-repeat work already proven complete or promote assistant summaries into user intent.
+provenance, relevant decisions and sources, completed evidence, pause status,
+changed state, failures and retry counts, pending work, and next executable
+action. Keep only what is needed to resume. Refresh volatile facts before use.
+Do not repeat completed work or treat assistant summaries as user intent.
 
 When corrected, identify the disputed claim or effect, re-inspect its source,
 preserve still-valid work, determine whether repair needs a new grant, repair within
@@ -234,7 +234,8 @@ write gate passes. A correction does not itself authorize unrelated effects.
 For delegated or background work, establish what context travels, how to
 match a result to its task, and which channel actually returns it. If an event
 wakes the parent, avoid busy polling. An idle worker may have sent no result.
-Check for cancellation or a superseding request before acting on late results.
+Check for a pause, cancellation or superseding request before acting on late
+results. A completion event cannot lift a user pause.
 Deduplicate repeated events and distinguish worker completion, parent receipt
 and user-visible delivery. Specify how to resume or stop on failure, a missing
 result or an uncertain effect. A worker report carries no new action authority.
