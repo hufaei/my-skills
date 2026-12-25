@@ -60,9 +60,11 @@ DSH 判定"这是一个插件包"只看 `package.json` 里有没有 `dsh.bundle`
 - 插件面板里该行的标题是 `我的技能库` / `My Skills`，图标为本仓库 `icon.svg`。
 
 `jl-archify` 随包提供渲染脚本，按 Harness 的前置字段规则允许模型和用户调用。
-运行渲染脚本需要 Node.js 18 或更高版本。3.3.5 加载后默认先用文字回答复杂问题，用户要求生成解释页时直接生成。模式说明见 [README](../README.md#交互图与单页说明)。
+运行渲染脚本需要 Node.js 18 或更高版本。Archify 加载后默认先用文字回答复杂问题，用户要求生成解释页时直接生成。模式说明见 [README](../README.md#交互图与单页说明)。
 
 `jl-impeccable` 以一个技能注册，子命令共用技能目录下的启动脚本和参考文件。Harness 根据 `SKILL.md` 允许模型和用户调用，Codex 通过 `agents/openai.yaml` 单独允许自动选择。首次运行的引擎下载和项目文件说明见 [README](../README.md#impeccable-界面设计)。
+
+本包只注册 `jl-impeccable` 技能，不包含上游 DSH 版的可选设计检查插件 `impeccable-design-hook`。如需在编辑界面后自动检查，请参阅[上游插件安装说明](https://github.com/pbakaus/impeccable/blob/dfc1d237aa85aace4f0a0b5d3dfd14a41626803a/.dsh/skills/impeccable/dsh-plugin/README.md#install)。
 
 ## 更新
 
